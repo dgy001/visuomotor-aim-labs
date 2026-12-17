@@ -5,13 +5,13 @@
 直接打开：
 
 ```bash
-open /Users/intdgy/Desktop/创新班王炸截图/visuomotor-mapping-trainer/index.html
+open /Users/yourname/Desktop/创新班王炸截图/visuomotor-mapping-trainer/index.html
 ```
 
 或用本地服务：
 
 ```bash
-cd /Users/intdgy/Desktop/创新班王炸截图/visuomotor-mapping-trainer
+cd /Users/yourname/Desktop/创新班王炸截图/visuomotor-mapping-trainer
 python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
@@ -61,13 +61,13 @@ python3 -m http.server 8766 --bind 127.0.0.1
 把所有导出的 JSON 放在一个目录，例如：
 
 ```bash
-/Users/intdgy/Desktop/创新班王炸截图/visuomotor-mapping-trainer/exports
+/Users/yourname/Desktop/创新班王炸截图/visuomotor-mapping-trainer/exports
 ```
 
 运行：
 
 ```bash
-cd /Users/intdgy/Desktop/创新班王炸截图/visuomotor-mapping-trainer
+cd /Users/yourname/Desktop/创新班王炸截图/visuomotor-mapping-trainer
 python3 analyze_experiment.py exports/*.json
 ```
 

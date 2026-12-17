@@ -20,7 +20,7 @@ The task uses a neutral cursor-to-target movement: begin in the home zone, launc
 Double-click `start.command`, or run:
 
 ```sh
-cd /Users/intdgy/Desktop/创新班王炸截图/feedback-correction-trainer
+cd /Users/yourname/Desktop/创新班王炸截图/feedback-correction-trainer
 python3 -m http.server 8123
 ```
 

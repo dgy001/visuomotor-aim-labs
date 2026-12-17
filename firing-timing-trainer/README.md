@@ -20,7 +20,7 @@ Option 1: double-click `start.command`.
 Option 2:
 
 ```sh
-cd /Users/intdgy/Desktop/创新班王炸截图/firing-timing-trainer
+cd /Users/yourname/Desktop/创新班王炸截图/firing-timing-trainer
 python3 -m http.server 8057
 ```
 

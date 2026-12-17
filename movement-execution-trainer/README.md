@@ -18,7 +18,7 @@ The goal is not to click faster in isolation. The goal is to improve movement ex
 Double-click `start.command`, or run:
 
 ```bash
-cd /Users/intdgy/Desktop/创新班王炸截图/movement-execution-trainer
+cd /Users/yourname/Desktop/创新班王炸截图/movement-execution-trainer
 python3 -m http.server 8767
 ```
 

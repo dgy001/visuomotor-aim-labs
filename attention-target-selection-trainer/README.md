@@ -7,13 +7,13 @@
 直接打开：
 
 ```bash
-open /Users/intdgy/Desktop/创新班王炸截图/attention-target-selection-trainer/index.html
+open /Users/yourname/Desktop/创新班王炸截图/attention-target-selection-trainer/index.html
 ```
 
 也可以用本地服务：
 
 ```bash
-cd /Users/intdgy/Desktop/创新班王炸截图/attention-target-selection-trainer
+cd /Users/yourname/Desktop/创新班王炸截图/attention-target-selection-trainer
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
@@ -66,7 +66,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 分析命令：
 
 ```bash
-cd /Users/intdgy/Desktop/创新班王炸截图/attention-target-selection-trainer
+cd /Users/yourname/Desktop/创新班王炸截图/attention-target-selection-trainer
 python3 analyze_experiment.py ~/Downloads/attention-selection-athlete-001.csv
 ```
 
