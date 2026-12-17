@@ -1,0 +1,8 @@
+id,date,participant_code,game,primary_task,stage,practice_condition,task_variant,session_order,block_index,duration_min,trials,shots,hits,accuracy_pct,aim_score,median_time_ms,sensitivity_cm_360,pressure_level,fatigue_pre,fatigue_post,notes,added_at
+sample-001,2026-06-01,P001,Aim Trainer,microflick,baseline,baseline,static 6-dot,1,1,10,120,180,126,70.0,520.0,410,42.0,2,1,2,baseline cold block,2026-06-01T09:00:00
+sample-002,2026-06-01,P001,Aim Trainer,microflick,baseline,baseline,static 6-dot,2,2,10,120,178,128,71.9,535.0,402,42.0,2,2,2,baseline repeat,2026-06-01T09:15:00
+sample-003,2026-06-02,P001,Aim Trainer,microflick,blocked-acquisition,blocked,static 6-dot,3,1,12,140,210,156,74.3,565.0,389,42.0,3,2,3,blocked acquisition,2026-06-02T09:00:00
+sample-004,2026-06-03,P001,Aim Trainer,microflick,random-acquisition,random,mixed size dots,4,1,12,140,205,151,73.7,575.0,382,42.0,4,2,4,randomized variant,2026-06-03T09:00:00
+sample-005,2026-06-04,P001,Aim Trainer,microflick,variability,variable,wide angle dots,5,1,12,140,202,153,75.7,592.0,376,42.0,4,3,4,variable angles,2026-06-04T09:00:00
+sample-006,2026-06-05,P001,Aim Trainer,microflick,retention,retention,static 6-dot,6,1,10,120,175,129,73.7,558.0,397,42.0,2,1,2,24h retention,2026-06-05T09:00:00
+sample-007,2026-06-05,P001,Aim Trainer,microflick,transfer,transfer,thin strafes,7,1,10,100,150,101,67.3,546.0,430,42.0,3,2,3,transfer task,2026-06-05T09:20:00

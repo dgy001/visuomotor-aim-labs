@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>注意力与目标选择训练台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="项目总览">
+        <div>
+          <p class="kicker">Attention Selection Lab</p>
+          <h1>注意力与目标选择训练台</h1>
+        </div>
+        <div class="global-status" aria-live="polite">
+          <span id="runState">待机</span>
+          <strong id="difficultyLabel">难度 3.0</strong>
+        </div>
+      </header>
+
+      <section class="project-strip" aria-label="实验项目控制">
+        <label>
+          <span>选手 ID</span>
+          <input id="athleteIdInput" type="text" value="athlete-001" autocomplete="off" />
+        </label>
+        <label>
+          <span>实验阶段</span>
+          <select id="sessionTypeSelect">
+            <option value="training">训练</option>
+            <option value="baseline">基线测试</option>
+            <option value="post">结项复测</option>
+            <option value="retention">保持测试</option>
+          </select>
+        </label>
+        <button id="startBatteryBtn" class="secondary" type="button">开始诊断电池</button>
+        <button id="exportCsvBtn" type="button">导出 CSV</button>
+        <button id="exportJsonBtn" type="button">导出 JSON</button>
+        <div class="project-status">
+          <span id="sessionLabel">训练模式</span>
+          <strong id="batteryProgress">诊断未启动</strong>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="训练工作区">
+        <nav class="module-rail" aria-label="训练模块">
+          <button class="module-tab active" data-module="priority" type="button">
+            <span>01</span>
+            优先级排序
+          </button>
+          <button class="module-tab" data-module="suppression" type="button">
+            <span>02</span>
+            抗显著干扰
+          </button>
+          <button class="module-tab" data-module="switching" type="button">
+            <span>03</span>
+            切换 / 保持
+          </button>
+          <button class="module-tab" data-module="top3" type="button">
+            <span>04</span>
+            Top-3 维护
+          </button>
+          <button class="module-tab" data-module="threshold" type="button">
+            <span>05</span>
+            阈值抑制
+          </button>
+        </nav>
+
+        <section class="stage-column">
+          <div class="stage-toolbar">
+            <div>
+              <h2 id="moduleTitle">优先级排序</h2>
+              <p id="modulePrompt">在多个候选目标中选择最高收益对象。</p>
+            </div>
+            <div class="controls" aria-label="训练控制">
+              <button id="startBtn" class="primary" type="button">开始</button>
+              <button id="pauseBtn" type="button">暂停</button>
+              <button id="resetModuleBtn" type="button">重置模块</button>
+            </div>
+          </div>
+
+          <div class="rule-strip" aria-label="当前规则">
+            <span id="moduleRule">热色=威胁，外环刻度=价值，尺寸=命中率，亮度=时间窗口，透明度=可行动性。</span>
+            <strong id="stageTarget">阶段目标：准确率 80%+，中位反应时 1300ms 内。</strong>
+          </div>
+
+          <div class="stage-wrap">
+            <canvas id="labCanvas" width="980" height="620" aria-label="抽象注意力训练区"></canvas>
+            <div id="overlayMessage" class="overlay-message">
+              点击开始。选择最高优先级对象；空格键用于阈值抑制模块。
+            </div>
+          </div>
+
+          <div class="hint-strip">
+            <span id="roundHint">目标优先级 = 威胁 × 价值 × 可行动性 × 时间窗口 × 命中概率 - 切换成本。</span>
+            <span id="adaptiveHint">难度按最近 10 次表现自动调节，目标区间为 75-90% 正确。</span>
+          </div>
+        </section>
+
+        <aside class="metrics-panel" aria-label="科学指标">
+          <section class="metric-band">
+            <div class="band-title">
+              <h2>实时指标</h2>
+              <button id="clearAllBtn" type="button">清空数据</button>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <span>模块准确率</span>
+                <strong id="metricAccuracy">--</strong>
+              </div>
+              <div>
+                <span>中位反应时</span>
+                <strong id="metricMedianRt">--</strong>
+              </div>
+              <div>
+                <span>诱饵误选</span>
+                <strong id="metricLure">--</strong>
+              </div>
+              <div>
+                <span>切换正确率</span>
+                <strong id="metricSwitch">--</strong>
+              </div>
+              <div>
+                <span>Top-3 F1</span>
+                <strong id="metricTop3">--</strong>
+              </div>
+              <div>
+                <span>d′</span>
+                <strong id="metricDprime">--</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="difficulty-band">
+            <div class="band-title">
+              <h2>自适应参数</h2>
+              <span id="difficultyTrend">稳定</span>
+            </div>
+            <div class="difficulty-meter" aria-hidden="true">
+              <div id="difficultyFill"></div>
+            </div>
+            <dl>
+              <div>
+                <dt>候选目标</dt>
+                <dd id="paramObjects">--</dd>
+              </div>
+              <div>
+                <dt>响应窗口</dt>
+                <dd id="paramWindow">--</dd>
+              </div>
+              <div>
+                <dt>运动速度</dt>
+                <dd id="paramSpeed">--</dd>
+              </div>
+              <div>
+                <dt>分数间隔</dt>
+                <dd id="paramGap">--</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="project-band">
+            <h2>实验读数</h2>
+            <dl>
+              <div>
+                <dt>试次数</dt>
+                <dd id="recordCount">0</dd>
+              </div>
+              <div>
+                <dt>综合提升</dt>
+                <dd id="improvementLabel">--</dd>
+              </div>
+              <div>
+                <dt>基线综合</dt>
+                <dd id="baselineScore">--</dd>
+              </div>
+              <div>
+                <dt>复测综合</dt>
+                <dd id="postScore">--</dd>
+              </div>
+            </dl>
+            <p id="projectInterpretation">先完成基线测试，再训练，最后做结项复测。</p>
+          </section>
+
+          <section class="standards-band">
+            <h2>阶段标准</h2>
+            <ol id="standardsList" class="standards-list"></ol>
+          </section>
+
+          <section class="history-band">
+            <h2>最近 12 次</h2>
+            <ol id="historyList" class="history-list"></ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

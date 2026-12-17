@@ -1,0 +1,2 @@
+date,phase,session_type,start_time,end_time,sleep_hours,fatigue_1_5,pain_0_10,caffeine_mg,notes,valid_test
+2026-06-22,week0,baseline-test,20:00,20:35,7.5,2,0,0,example row,no

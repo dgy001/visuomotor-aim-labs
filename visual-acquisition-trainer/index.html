@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>通用视觉获取训练台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="训练台总览">
+        <div>
+          <p class="kicker">Visual Acquisition Lab</p>
+          <h1>通用视觉获取训练台</h1>
+        </div>
+        <div class="global-status" aria-live="polite">
+          <span id="runState">待机</span>
+          <span id="sessionModeLabel">训练</span>
+          <strong id="difficultyLabel">难度 3.0</strong>
+        </div>
+      </header>
+
+      <section class="dashboard" aria-label="训练控制台">
+        <nav class="module-rail" aria-label="训练模块">
+          <button class="module-tab active" data-module="search" type="button">
+            <span>01</span>
+            快速视觉搜索
+          </button>
+          <button class="module-tab" data-module="peripheral" type="button">
+            <span>02</span>
+            外周侦测
+          </button>
+          <button class="module-tab" data-module="flash" type="button">
+            <span>03</span>
+            短时闪现定位
+          </button>
+          <button class="module-tab" data-module="tracking" type="button">
+            <span>04</span>
+            多目标追踪
+          </button>
+          <button class="module-tab" data-module="prediction" type="button">
+            <span>05</span>
+            运动预测
+          </button>
+          <button class="module-tab" data-module="gng" type="button">
+            <span>06</span>
+            Go / No-Go 阈值
+          </button>
+        </nav>
+
+        <section class="stage-column">
+          <div class="stage-toolbar">
+            <div>
+              <h2 id="moduleTitle">快速视觉搜索</h2>
+              <p id="modulePrompt">在干扰项中找到目标并点击。</p>
+            </div>
+            <div class="controls" aria-label="训练控制">
+              <div class="mode-switch" aria-label="训练模式">
+                <button id="trainModeBtn" class="active" type="button">训练</button>
+                <button id="testModeBtn" type="button">固定测试</button>
+              </div>
+              <button id="startBtn" class="primary" type="button">开始</button>
+              <button id="pauseBtn" type="button">暂停</button>
+              <button id="resetBtn" type="button">重置</button>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <canvas id="trainingCanvas" width="980" height="610" aria-label="训练区"></canvas>
+            <div id="overlayMessage" class="overlay-message">选择模块后点击开始</div>
+          </div>
+
+          <div class="hint-strip">
+            <span id="roundHint">鼠标点击训练区作答；Go / No-Go 也支持空格键。</span>
+            <span id="adaptiveHint">训练模式自适应；固定测试不调难度，用于复测。</span>
+          </div>
+        </section>
+
+        <aside class="metrics-panel" aria-label="实时指标">
+          <section class="experiment-band">
+            <div class="band-title">
+              <h2>实验项目</h2>
+              <span id="experimentDay">未启动</span>
+            </div>
+            <div class="athlete-row">
+              <label for="athleteIdInput">选手编号</label>
+              <input id="athleteIdInput" type="text" value="VA-001" autocomplete="off" />
+              <button id="startExperimentBtn" type="button">启动</button>
+            </div>
+            <div class="experiment-grid">
+              <div>
+                <span>当前阶段</span>
+                <strong id="experimentPhase">未启动</strong>
+              </div>
+              <div>
+                <span>今日处方</span>
+                <strong id="todayPrescription">建立基线</strong>
+              </div>
+              <div>
+                <span>今日完成</span>
+                <strong id="todayDose">0 回合</strong>
+              </div>
+              <div>
+                <span>证据状态</span>
+                <strong id="evidenceState">缺基线</strong>
+              </div>
+            </div>
+            <div class="data-actions">
+              <button id="loadTodayBtn" type="button">载入今日</button>
+              <button id="exportJsonBtn" type="button">导出 JSON</button>
+              <button id="exportCsvBtn" type="button">导出 CSV</button>
+            </div>
+          </section>
+
+          <section class="coach-band">
+            <div class="band-title">
+              <h2>教练处方</h2>
+              <span id="coachStatus">待诊断</span>
+            </div>
+            <div class="coach-focus">
+              <span>主攻弱项</span>
+              <strong id="coachFocus">先建立基线</strong>
+            </div>
+            <div class="coach-dose">
+              <div>
+                <span>最低剂量</span>
+                <strong id="coachDose">144 固定测试</strong>
+              </div>
+              <div>
+                <span>强度目标</span>
+                <strong id="coachIntensity">70-85% 正确</strong>
+              </div>
+            </div>
+            <ol id="coachActions" class="coach-actions"></ol>
+            <button id="applyCoachBtn" class="coach-apply" type="button">执行处方</button>
+          </section>
+
+          <section class="metric-band">
+            <h2>实时指标</h2>
+            <div class="metric-grid">
+              <div>
+                <span>反应时</span>
+                <strong id="metricRt">--</strong>
+              </div>
+              <div>
+                <span>准确率</span>
+                <strong id="metricAcc">--</strong>
+              </div>
+              <div>
+                <span>误判</span>
+                <strong id="metricFalse">0</strong>
+              </div>
+              <div>
+                <span>漏检</span>
+                <strong id="metricMiss">0</strong>
+              </div>
+              <div>
+                <span>定位误差</span>
+                <strong id="metricError">--</strong>
+              </div>
+              <div>
+                <span>回合</span>
+                <strong id="metricTrials">0</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="difficulty-band">
+            <div class="band-title">
+              <h2>自适应难度</h2>
+              <span id="difficultyTrend">稳定</span>
+            </div>
+            <div class="difficulty-meter" aria-hidden="true">
+              <div id="difficultyFill"></div>
+            </div>
+            <dl>
+              <div>
+                <dt>展示时长</dt>
+                <dd id="paramExposure">--</dd>
+              </div>
+              <div>
+                <dt>干扰物</dt>
+                <dd id="paramDistractors">--</dd>
+              </div>
+              <div>
+                <dt>速度</dt>
+                <dd id="paramSpeed">--</dd>
+              </div>
+              <div>
+                <dt>相似度</dt>
+                <dd id="paramSimilarity">--</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="progress-band">
+            <div class="band-title">
+              <h2>进步检测</h2>
+              <span id="benchmarkState">未建立基线</span>
+            </div>
+            <div class="progress-grid">
+              <div>
+                <span>中位反应时</span>
+                <strong id="progressMedianRt">--</strong>
+              </div>
+              <div>
+                <span>中位误差</span>
+                <strong id="progressMedianError">--</strong>
+              </div>
+              <div>
+                <span>d' / 阈值</span>
+                <strong id="progressSignal">--</strong>
+              </div>
+              <div>
+                <span>搜索斜率</span>
+                <strong id="progressSlope">--</strong>
+              </div>
+            </div>
+            <div class="curve-row">
+              <span>速度-准确率</span>
+              <div id="speedAccuracyBars" class="curve-bars" aria-label="速度准确率分组"></div>
+            </div>
+          </section>
+
+          <section class="goals-band">
+            <div class="band-title">
+              <h2>阶段目标</h2>
+              <span id="phaseName">阶段 0</span>
+            </div>
+            <p id="phaseTarget" class="phase-target">先完成每个模块的固定测试，建立可复测基线。</p>
+            <ol id="phaseChecklist" class="phase-list"></ol>
+          </section>
+
+          <section class="history-band">
+            <div class="band-title">
+              <h2>最近记录</h2>
+              <button id="clearHistoryBtn" type="button">清空</button>
+            </div>
+            <ol id="historyList" class="history-list"></ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

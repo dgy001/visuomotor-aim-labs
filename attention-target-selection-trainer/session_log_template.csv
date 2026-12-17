@@ -1,0 +1,2 @@
+date,athlete_id,session_type,minutes,sleep_hours,fatigue_1_5,stress_1_5,caffeine_mg,game_minutes_before,notes
+2026-06-22,athlete-001,baseline,20,8,2,2,0,0,example

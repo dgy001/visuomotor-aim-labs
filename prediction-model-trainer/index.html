@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>通用预测模型训练台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="预测训练项目总览">
+        <div>
+          <p class="kicker">Prediction Model Lab</p>
+          <h1>通用预测模型训练台</h1>
+        </div>
+        <div class="global-status" aria-live="polite">
+          <span id="runState">待机</span>
+          <span id="modeLabel">训练</span>
+          <strong id="difficultyLabel">难度 3.0</strong>
+        </div>
+      </header>
+
+      <section class="dashboard" aria-label="训练工作区">
+        <nav class="module-rail" aria-label="训练模块">
+          <button class="module-tab active" data-module="extrapolate" type="button">
+            <span>01</span>
+            空间外推
+          </button>
+          <button class="module-tab" data-module="intercept" type="button">
+            <span>02</span>
+            时间截获
+          </button>
+          <button class="module-tab" data-module="change" type="button">
+            <span>03</span>
+            变向更新
+          </button>
+          <button class="module-tab" data-module="pattern" type="button">
+            <span>04</span>
+            模型选择
+          </button>
+          <button class="module-tab" data-module="calibration" type="button">
+            <span>05</span>
+            置信校准
+          </button>
+        </nav>
+
+        <section class="stage-column">
+          <div class="stage-toolbar">
+            <div>
+              <h2 id="moduleTitle">空间外推</h2>
+              <p id="modulePrompt">观察目标运动，目标消失后点击它在未来时刻的位置。</p>
+            </div>
+            <div class="controls" aria-label="训练控制">
+              <div class="mode-switch" aria-label="训练模式">
+                <button id="trainModeBtn" class="active" type="button">训练</button>
+                <button id="testModeBtn" type="button">固定测试</button>
+              </div>
+              <button id="startBtn" class="primary" type="button">开始</button>
+              <button id="pauseBtn" type="button">暂停</button>
+              <button id="resetBtn" type="button">重置</button>
+              <button id="exportBtn" type="button">导出</button>
+            </div>
+          </div>
+
+          <div class="rule-strip" aria-label="当前规则">
+            <span id="moduleRule">目标是未来状态估计，不是追当前帧。点击后会显示真实终点与误差。</span>
+            <strong id="stageTarget">阶段目标：NPE ≤ 0.22，样本 ≥ 120。</strong>
+          </div>
+
+          <div class="stage-wrap">
+            <canvas id="labCanvas" width="1000" height="630" aria-label="预测模型训练区"></canvas>
+            <div id="overlayMessage" class="overlay-message">选择模块后点击开始</div>
+          </div>
+
+          <div class="hint-strip">
+            <span id="roundHint">NPE = 空间误差 / 隐藏阶段目标应移动距离；越低越好。</span>
+            <span id="adaptiveHint">训练模式自适应；固定测试每模块 30 回合，用于建立和复测基线。</span>
+          </div>
+        </section>
+
+        <aside class="metrics-panel" aria-label="科学指标">
+          <section class="metric-band">
+            <div class="band-title">
+              <h2>实时指标</h2>
+              <button id="clearDataBtn" type="button">清空数据</button>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <span>正确率</span>
+                <strong id="metricAccuracy">--</strong>
+              </div>
+              <div>
+                <span>中位 NPE</span>
+                <strong id="metricNpe">--</strong>
+              </div>
+              <div>
+                <span>中位误差</span>
+                <strong id="metricSpatial">--</strong>
+              </div>
+              <div>
+                <span>时间偏差</span>
+                <strong id="metricTiming">--</strong>
+              </div>
+              <div>
+                <span>更新收益</span>
+                <strong id="metricUpdate">--</strong>
+              </div>
+              <div>
+                <span>样本</span>
+                <strong id="metricTrials">0</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="difficulty-band">
+            <div class="band-title">
+              <h2>自适应参数</h2>
+              <span id="difficultyTrend">稳定</span>
+            </div>
+            <div class="difficulty-meter" aria-hidden="true">
+              <div id="difficultyFill"></div>
+            </div>
+            <dl>
+              <div>
+                <dt>可见时长</dt>
+                <dd id="paramVisible">--</dd>
+              </div>
+              <div>
+                <dt>预测窗口</dt>
+                <dd id="paramHorizon">--</dd>
+              </div>
+              <div>
+                <dt>目标速度</dt>
+                <dd id="paramSpeed">--</dd>
+              </div>
+              <div>
+                <dt>轨迹噪声</dt>
+                <dd id="paramNoise">--</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="progress-band">
+            <div class="band-title">
+              <h2>进步检测</h2>
+              <span id="baselineLabel">未建立基线</span>
+            </div>
+            <div class="progress-grid">
+              <div>
+                <span>模型选择</span>
+                <strong id="progressPattern">--</strong>
+              </div>
+              <div>
+                <span>时间截获</span>
+                <strong id="progressTiming">--</strong>
+              </div>
+              <div>
+                <span>Brier</span>
+                <strong id="progressBrier">--</strong>
+              </div>
+              <div>
+                <span>早/晚偏置</span>
+                <strong id="progressBias">--</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="goals-band">
+            <div class="band-title">
+              <h2>阶段目标</h2>
+              <span id="phaseName">阶段 0</span>
+            </div>
+            <p id="phaseTarget" class="phase-target">先完成五个模块固定测试，建立可复测基线。</p>
+            <ol id="phaseChecklist" class="phase-list"></ol>
+          </section>
+
+          <section class="history-band">
+            <h2>最近 12 次</h2>
+            <ol id="historyList" class="history-list"></ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

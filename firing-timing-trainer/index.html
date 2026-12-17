@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Firing Timing Trainer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101412'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%239cff58' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2358c6ff'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Firing Timing Lab</p>
+          <h1>Generic click timing and shot suppression trainer</h1>
+        </div>
+        <div class="session-strip" aria-live="polite">
+          <span id="sessionState">Idle</span>
+          <strong id="trialCounter">0 / 0</strong>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Training workspace">
+        <aside class="control-panel" aria-label="Session controls">
+          <div class="field-group">
+            <label for="stageSelect">Stage</label>
+            <select id="stageSelect"></select>
+          </div>
+
+          <div class="stage-goal" id="stageGoal">
+            <span>Stage goal</span>
+            <strong>Choose a stage</strong>
+          </div>
+
+          <fieldset class="segmented" aria-label="Mode">
+            <legend>Mode</legend>
+            <label>
+              <input type="radio" name="mode" value="adaptive" checked />
+              <span>Adaptive</span>
+            </label>
+            <label>
+              <input type="radio" name="mode" value="fixed" />
+              <span>Fixed test</span>
+            </label>
+          </fieldset>
+
+          <div class="grid-fields">
+            <label>
+              Trials
+              <input id="trialCount" type="number" min="8" max="240" step="4" value="40" />
+            </label>
+            <label>
+              Window ms
+              <input id="windowMs" type="number" min="60" max="320" step="10" value="160" />
+            </label>
+            <label>
+              Jitter ms
+              <input id="jitterMs" type="number" min="0" max="900" step="25" value="250" />
+            </label>
+            <label>
+              Valid %
+              <input id="validProbability" type="number" min="10" max="100" step="5" value="80" />
+            </label>
+          </div>
+
+          <label class="range-field" for="confidenceSlider">
+            <span>Confidence: valid window</span>
+            <output id="confidenceOutput">70%</output>
+            <input id="confidenceSlider" type="range" min="0" max="100" value="70" />
+          </label>
+
+          <div class="button-grid">
+            <button id="startButton" class="primary" type="button">Start</button>
+            <button id="stopButton" type="button" disabled>Stop</button>
+            <button id="resetButton" type="button">Reset</button>
+            <button id="exportButton" type="button" disabled>Export CSV</button>
+          </div>
+
+          <div class="key-panel">
+            <div>
+              <span>Adaptive level</span>
+              <strong id="adaptiveLevel">1.00</strong>
+            </div>
+            <div>
+              <span>Current window</span>
+              <strong id="currentWindow">160 ms</strong>
+            </div>
+          </div>
+        </aside>
+
+        <section class="trainer-panel" aria-label="Live trainer">
+          <div class="canvas-frame">
+            <canvas id="trainerCanvas" width="960" height="540"></canvas>
+            <button id="fireButton" class="fire-button" type="button" aria-label="Fire">FIRE</button>
+          </div>
+          <div class="status-row" aria-live="polite">
+            <strong id="trialStatus">Ready</strong>
+            <span id="lastOutcome">No trials recorded</span>
+          </div>
+        </section>
+
+        <aside class="metrics-panel" aria-label="Session metrics">
+          <h2>Metrics</h2>
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span>Signed error</span>
+              <strong id="metricSignedError">--</strong>
+            </div>
+            <div class="metric-card">
+              <span>Hit-window accuracy</span>
+              <strong id="metricAccuracy">--</strong>
+            </div>
+            <div class="metric-card">
+              <span>Early / late bias</span>
+              <strong id="metricBias">--</strong>
+            </div>
+            <div class="metric-card">
+              <span>False shot rate</span>
+              <strong id="metricFalseRate">--</strong>
+            </div>
+            <div class="metric-card">
+              <span>Withheld accuracy</span>
+              <strong id="metricWithheld">--</strong>
+            </div>
+            <div class="metric-card">
+              <span>Reaction time</span>
+              <strong id="metricReaction">--</strong>
+            </div>
+            <div class="metric-card">
+              <span>Brier</span>
+              <strong id="metricBrier">--</strong>
+            </div>
+            <div class="metric-card">
+              <span>Goal</span>
+              <strong id="metricGoal">--</strong>
+            </div>
+          </div>
+
+          <div class="timeline-panel">
+            <h2>Recent trials</h2>
+            <ol id="recentTrials"></ol>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

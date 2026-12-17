@@ -1,0 +1,2 @@
+date,athlete_id,phase,session_number,sleep_hours,fatigue_1_10,wrist_pain_0_10,neck_shoulder_pain_0_10,caffeine_mg,game_minutes_before,modules_trained,minutes,notes
+2026-06-22,athlete-001,baseline,1,8,3,0,1,0,0,"ballistic;adaptation;correction;micro;transfer",35,"example row; replace with real entries"

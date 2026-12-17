@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback Correction Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Game-agnostic motor correction lab</p>
+      <h1>Feedback Correction Trainer</h1>
+    </div>
+    <div class="session-badge" id="sessionBadge">No active session</div>
+  </header>
+
+  <main class="app-shell">
+    <section class="control-panel" aria-label="Session controls">
+      <label>
+        Participant
+        <input id="participantInput" type="text" autocomplete="off" placeholder="P001">
+      </label>
+      <label>
+        Session tag
+        <input id="sessionInput" type="text" autocomplete="off" placeholder="pilot-a">
+      </label>
+      <fieldset class="segmented" aria-label="Mode">
+        <legend>Mode</legend>
+        <button type="button" class="active" data-mode="adaptive">Adaptive training</button>
+        <button type="button" data-mode="fixed">Fixed test</button>
+      </fieldset>
+      <div class="button-row">
+        <button type="button" id="startButton" class="primary">Start session</button>
+        <button type="button" id="nextButton" disabled>Next trial</button>
+        <button type="button" id="exportButton" disabled>Export CSV</button>
+        <button type="button" id="resetButton">Reset</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="task-panel">
+        <div class="task-header">
+          <div>
+            <p class="eyebrow">Current task</p>
+            <h2 id="stageTitle">Ready</h2>
+          </div>
+          <div class="trial-counter" id="trialCounter">Trial 0</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="taskCanvas" width="960" height="560" aria-label="Feedback correction task board"></canvas>
+          <div class="canvas-cue" id="canvasCue">Start a session to begin.</div>
+        </div>
+      </div>
+
+      <aside class="side-panel" aria-label="Metrics and goals">
+        <section>
+          <div class="section-heading">
+            <h2>Live Metrics</h2>
+            <span id="modeLabel">Adaptive</span>
+          </div>
+          <dl class="metric-grid">
+            <div><dt>Primary endpoint error</dt><dd id="primaryErrorMetric">--</dd></div>
+            <div><dt>Correction latency</dt><dd id="latencyMetric">--</dd></div>
+            <div><dt>Correction gain</dt><dd id="gainMetric">--</dd></div>
+            <div><dt>Time to stabilize</dt><dd id="stabilizeMetric">--</dd></div>
+            <div><dt>Overshoot rate</dt><dd id="overshootMetric">--</dd></div>
+            <div><dt>Final error</dt><dd id="finalErrorMetric">--</dd></div>
+            <div><dt>Correction variability</dt><dd id="variabilityMetric">--</dd></div>
+            <div><dt>Secondary speed</dt><dd id="secondarySpeedMetric">--</dd></div>
+          </dl>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <h2>Stage Goals</h2>
+            <span id="difficultyLabel">Level 1</span>
+          </div>
+          <ol class="stage-list" id="stageList"></ol>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <h2>Recent Trials</h2>
+            <span id="trialCountLabel">0 logged</span>
+          </div>
+          <div class="recent-table-wrap">
+            <table class="recent-table">
+              <thead>
+                <tr>
+                  <th>Trial</th>
+                  <th>Stage</th>
+                  <th>Final</th>
+                  <th>Gain</th>
+                  <th>Pass</th>
+                </tr>
+              </thead>
+              <tbody id="recentTrials">
+                <tr><td colspan="5">No trials yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movement Execution Trainer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="Movement execution project overview">
+        <div>
+          <p class="kicker">Movement Execution Lab</p>
+          <h1>Generic Esports Movement Execution Trainer</h1>
+        </div>
+        <div class="global-status" aria-live="polite">
+          <span id="runState">Idle</span>
+          <span id="modeLabel">Training</span>
+          <strong id="difficultyLabel">Difficulty 3.0</strong>
+        </div>
+      </header>
+
+      <section class="dashboard" aria-label="Training workspace">
+        <nav class="module-rail" aria-label="Movement modules">
+          <button class="module-tab active" data-module="flick" type="button">
+            <span>01</span>
+            Flick
+          </button>
+          <button class="module-tab" data-module="micro" type="button">
+            <span>02</span>
+            Micro-adjust
+          </button>
+          <button class="module-tab" data-module="tracking" type="button">
+            <span>03</span>
+            Tracking
+          </button>
+          <button class="module-tab" data-module="switch" type="button">
+            <span>04</span>
+            Target switching
+          </button>
+          <button class="module-tab" data-module="transfer" type="button">
+            <span>05</span>
+            Transfer analog
+          </button>
+          <button class="module-tab" data-module="fitts" type="button">
+            <span>06</span>
+            Fitts law
+          </button>
+        </nav>
+
+        <section class="stage-column">
+          <div class="stage-toolbar">
+            <div>
+              <h2 id="moduleTitle">Flick</h2>
+              <p id="modulePrompt">Click the start marker, then acquire the target as quickly and accurately as possible.</p>
+            </div>
+            <div class="controls" aria-label="Training controls">
+              <div class="mode-switch" aria-label="Training mode">
+                <button id="trainModeBtn" class="active" type="button">Training</button>
+                <button id="testModeBtn" type="button">Fixed test</button>
+              </div>
+              <button id="startBtn" class="primary" type="button">Start</button>
+              <button id="pauseBtn" type="button">Pause</button>
+              <button id="resetBtn" type="button">Reset</button>
+              <button id="exportBtn" type="button">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="rule-strip" aria-label="Current rule">
+            <span id="moduleRule">Targets are abstract geometry only. Move from the start marker to the target; speed only counts when accuracy holds.</span>
+            <strong id="stageTarget">Stage goal: median throughput >= 3.2 bits/s with endpoint error <= 0.45W.</strong>
+          </div>
+
+          <div class="stage-wrap">
+            <canvas id="labCanvas" width="1000" height="640" aria-label="Movement execution training area"></canvas>
+            <div id="overlayMessage" class="overlay-message">Select a module, then press Start.</div>
+          </div>
+
+          <div class="hint-strip">
+            <span id="roundHint">Each round starts from a home marker so movement time and Fitts throughput are comparable.</span>
+            <span id="adaptiveHint">Training adapts difficulty from recent score; fixed test uses locked trial parameters.</span>
+          </div>
+        </section>
+
+        <aside class="metrics-panel" aria-label="Scientific metrics">
+          <section class="metric-band">
+            <div class="band-title">
+              <h2>Live Metrics</h2>
+              <button id="clearDataBtn" type="button">Clear data</button>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <span>Throughput</span>
+                <strong id="metricThroughput">--</strong>
+              </div>
+              <div>
+                <span>Index of difficulty</span>
+                <strong id="metricId">--</strong>
+              </div>
+              <div>
+                <span>Movement time</span>
+                <strong id="metricMovementTime">--</strong>
+              </div>
+              <div>
+                <span>Endpoint error</span>
+                <strong id="metricEndpoint">--</strong>
+              </div>
+              <div>
+                <span>Corrections</span>
+                <strong id="metricCorrections">--</strong>
+              </div>
+              <div>
+                <span>Samples</span>
+                <strong id="metricTrials">0</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="difficulty-band">
+            <div class="band-title">
+              <h2>Adaptive Parameters</h2>
+              <span id="difficultyTrend">Stable</span>
+            </div>
+            <div class="difficulty-meter" aria-hidden="true">
+              <div id="difficultyFill"></div>
+            </div>
+            <dl>
+              <div>
+                <dt>Target width</dt>
+                <dd id="paramWidth">--</dd>
+              </div>
+              <div>
+                <dt>Distance</dt>
+                <dd id="paramDistance">--</dd>
+              </div>
+              <div>
+                <dt>Target speed</dt>
+                <dd id="paramSpeed">--</dd>
+              </div>
+              <div>
+                <dt>Target count</dt>
+                <dd id="paramCount">--</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="progress-band">
+            <div class="band-title">
+              <h2>Movement Signals</h2>
+              <span id="baselineLabel">No baseline</span>
+            </div>
+            <div class="progress-grid">
+              <div>
+                <span>Tracking RMS</span>
+                <strong id="progressTracking">--</strong>
+              </div>
+              <div>
+                <span>Switch latency</span>
+                <strong id="progressSwitch">--</strong>
+              </div>
+              <div>
+                <span>Transfer error</span>
+                <strong id="progressTransfer">--</strong>
+              </div>
+              <div>
+                <span>Accuracy</span>
+                <strong id="progressAccuracy">--</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="curve-band">
+            <div class="band-title">
+              <h2>Speed-Accuracy Curve</h2>
+              <span id="curveSummary">No points</span>
+            </div>
+            <canvas id="speedCurveCanvas" width="330" height="150" aria-label="Speed accuracy curve"></canvas>
+          </section>
+
+          <section class="goals-band">
+            <div class="band-title">
+              <h2>Stage Goals</h2>
+              <span id="phaseName">Stage 0</span>
+            </div>
+            <p id="phaseTarget" class="phase-target">Complete fixed tests for all modules to establish a repeatable baseline.</p>
+            <ol id="phaseChecklist" class="phase-list"></ol>
+          </section>
+
+          <section class="history-band">
+            <h2>Recent 12</h2>
+            <ol id="historyList" class="history-list"></ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

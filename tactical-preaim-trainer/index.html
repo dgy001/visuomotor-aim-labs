@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tactical Pre-Aim Trainer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Tactical Pre-Aim Trainer</h1>
+          <p>Abstract geometry measurement lab</p>
+        </div>
+      </div>
+      <div class="topbar-actions" aria-label="Mode controls">
+        <div class="segmented" role="group" aria-label="Training mode">
+          <button id="modeTraining" class="is-active" type="button">Adaptive Training</button>
+          <button id="modeTest" type="button">Fixed Test</button>
+        </div>
+        <button id="restartSession" class="ghost" type="button">Restart</button>
+        <button id="exportCsvTop" class="primary" type="button">Export CSV</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="workspace" aria-label="Training workspace">
+        <div class="stage-strip" aria-live="polite">
+          <span id="modeLabel">Adaptive Training</span>
+          <span id="difficultyLabel">Difficulty 1.0</span>
+          <span id="trialLabel">Trial 1</span>
+          <span id="stageLabel">Route Prior</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="arena" width="960" height="600" aria-label="Abstract pre-aim geometry canvas"></canvas>
+          <div id="canvasStatus" class="canvas-status">Route Prior</div>
+        </div>
+
+        <div class="control-row" aria-label="Trial controls">
+          <button id="commitPrior" class="primary" type="button">Commit Priors</button>
+          <button id="commitOrder" type="button">Commit Order</button>
+          <button id="startPeek" type="button">Start Peek</button>
+          <button id="nextTrial" type="button">Next Trial</button>
+        </div>
+
+        <div id="feedback" class="feedback" hidden></div>
+      </section>
+
+      <aside class="side-panel" aria-label="Measurement controls">
+        <section class="panel-section">
+          <h2>Stage Goals</h2>
+          <ul id="goalList" class="goal-list"></ul>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <h2>Route Priors</h2>
+            <span id="priorTotal" class="metric-chip">100%</span>
+          </div>
+          <div id="priorControls" class="prior-controls"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <h2>Angle Order</h2>
+            <button id="resetOrder" class="small" type="button">Reset</button>
+          </div>
+          <div id="angleOrderList" class="order-list"></div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Session Metrics</h2>
+          <dl class="metric-grid">
+            <div>
+              <dt>Trials</dt>
+              <dd id="metricTrials">0</dd>
+            </div>
+            <div>
+              <dt>Pre-contact error</dt>
+              <dd id="metricError">--</dd>
+            </div>
+            <div>
+              <dt>Aim reduction</dt>
+              <dd id="metricReduction">--</dd>
+            </div>
+            <div>
+              <dt>Fixation proxy</dt>
+              <dd id="metricFixation">--</dd>
+            </div>
+            <div>
+              <dt>Angle accuracy</dt>
+              <dd id="metricAngle">--</dd>
+            </div>
+            <div>
+              <dt>Hold value</dt>
+              <dd id="metricHoldValue">--</dd>
+            </div>
+            <div>
+              <dt>False hold rate</dt>
+              <dd id="metricFalseHold">--</dd>
+            </div>
+            <div>
+              <dt>Route calibration</dt>
+              <dd id="metricCalibration">--</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel-section">
+          <h2>Session</h2>
+          <label class="field-label" for="participantId">Participant ID</label>
+          <input id="participantId" type="text" autocomplete="off" placeholder="local-participant">
+          <p id="sessionId" class="session-id"></p>
+          <div class="button-stack">
+            <button id="exportCsv" class="primary" type="button">Export CSV</button>
+            <button id="downloadProtocol" type="button">Open Protocol</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

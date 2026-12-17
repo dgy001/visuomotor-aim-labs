@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>视觉-运动映射训练台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="视觉运动映射项目总览">
+        <div>
+          <p class="kicker">Visuomotor Mapping Lab</p>
+          <h1>视觉-运动映射训练台</h1>
+        </div>
+        <div class="global-status" aria-live="polite">
+          <span id="runState">待机</span>
+          <span id="modeLabel">训练</span>
+          <strong id="difficultyLabel">难度 3.0</strong>
+        </div>
+      </header>
+
+      <section class="dashboard" aria-label="训练工作区">
+        <nav class="module-rail" aria-label="训练模块">
+          <button class="module-tab active" data-module="ballistic" type="button">
+            <span>01</span>
+            弹道映射
+          </button>
+          <button class="module-tab" data-module="adaptation" type="button">
+            <span>02</span>
+            增益/旋转适应
+          </button>
+          <button class="module-tab" data-module="correction" type="button">
+            <span>03</span>
+            在线修正
+          </button>
+          <button class="module-tab" data-module="micro" type="button">
+            <span>04</span>
+            微调稳定
+          </button>
+          <button class="module-tab" data-module="transfer" type="button">
+            <span>05</span>
+            迁移测试
+          </button>
+        </nav>
+
+        <section class="stage-column">
+          <div class="stage-toolbar">
+            <div>
+              <h2 id="moduleTitle">弹道映射</h2>
+              <p id="modulePrompt">从中心起点出发，快速把屏幕误差转换成鼠标位移。</p>
+            </div>
+            <div class="controls" aria-label="训练控制">
+              <div class="phase-switch" aria-label="实验阶段">
+                <button class="active" data-experiment-phase="baseline" type="button">基线</button>
+                <button data-experiment-phase="mid" type="button">中测</button>
+                <button data-experiment-phase="post" type="button">后测</button>
+                <button data-experiment-phase="retention" type="button">保持</button>
+              </div>
+              <div class="mode-switch" aria-label="训练模式">
+                <button id="trainModeBtn" class="active" type="button">训练</button>
+                <button id="testModeBtn" type="button">固定测试</button>
+              </div>
+              <button id="startBtn" class="primary" type="button">开始</button>
+              <button id="pauseBtn" type="button">暂停</button>
+              <button id="resetBtn" type="button">重置</button>
+              <button id="exportBtn" type="button">导出</button>
+            </div>
+          </div>
+
+          <div class="rule-strip" aria-label="当前规则">
+            <span id="moduleRule">点击中心起点，目标出现后移动并点击。系统记录首段方向、端点误差、修正次数和吞吐量。</span>
+            <strong id="stageTarget">阶段目标：先用固定测试建立基线。</strong>
+          </div>
+
+          <div class="stage-wrap">
+            <canvas id="labCanvas" width="1000" height="640" aria-label="视觉运动映射训练区"></canvas>
+            <div id="overlayMessage" class="overlay-message">点击开始后，先点中心起点</div>
+          </div>
+
+          <div class="hint-strip">
+            <span id="roundHint">上限不是“甩得快”，而是在速度-精度曲线上获得更高吞吐量，同时保留快速误差修正。</span>
+            <span id="adaptiveHint">训练模式自适应；固定测试每模块 36 回合，用于复测。</span>
+          </div>
+        </section>
+
+        <aside class="metrics-panel" aria-label="科学指标">
+          <section class="metric-band">
+            <div class="band-title">
+              <h2>实时指标</h2>
+              <button id="clearDataBtn" type="button">清空数据</button>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <span>命中率</span>
+                <strong id="metricHitRate">--</strong>
+              </div>
+              <div>
+                <span>中位移动时</span>
+                <strong id="metricMovementTime">--</strong>
+              </div>
+              <div>
+                <span>吞吐量</span>
+                <strong id="metricThroughput">--</strong>
+              </div>
+              <div>
+                <span>端点误差</span>
+                <strong id="metricEndpoint">--</strong>
+              </div>
+              <div>
+                <span>首段方向误差</span>
+                <strong id="metricInitial">--</strong>
+              </div>
+              <div>
+                <span>修正延迟</span>
+                <strong id="metricCorrection">--</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="difficulty-band">
+            <div class="band-title">
+              <h2>自适应参数</h2>
+              <span id="difficultyTrend">稳定</span>
+            </div>
+            <div class="difficulty-meter" aria-hidden="true">
+              <div id="difficultyFill"></div>
+            </div>
+            <dl>
+              <div>
+                <dt>目标半径</dt>
+                <dd id="paramRadius">--</dd>
+              </div>
+              <div>
+                <dt>距离区间</dt>
+                <dd id="paramDistance">--</dd>
+              </div>
+              <div>
+                <dt>扰动</dt>
+                <dd id="paramTransform">--</dd>
+              </div>
+              <div>
+                <dt>反馈延迟</dt>
+                <dd id="paramFeedback">--</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="progress-band">
+            <div class="band-title">
+              <h2>进步检测</h2>
+              <span id="baselineLabel">未建立基线</span>
+            </div>
+            <div class="progress-grid">
+              <div>
+                <span>相对基线</span>
+                <strong id="progressVsBase">--</strong>
+              </div>
+              <div>
+                <span>适应指数</span>
+                <strong id="progressAdapt">--</strong>
+              </div>
+              <div>
+                <span>路径效率</span>
+                <strong id="progressPath">--</strong>
+              </div>
+              <div>
+                <span>微抖动</span>
+                <strong id="progressJitter">--</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="goals-band">
+            <div class="band-title">
+              <h2>阶段标准</h2>
+              <span id="phaseName">阶段 0</span>
+            </div>
+            <p id="phaseTarget" class="phase-target">完成固定测试，建立自己的速度-精度基线。</p>
+            <ol id="phaseChecklist" class="phase-list"></ol>
+          </section>
+
+          <section class="history-band">
+            <h2>最近 12 次</h2>
+            <ol id="historyList" class="history-list"></ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
