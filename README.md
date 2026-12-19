@@ -1,28 +1,28 @@
-# 🎯 Visuomotor Aim Labs
+# Visuomotor Aim Labs · 视觉与动作实验
 
-> **10 neuroscience-inspired browser labs dissecting visual acquisition, visuomotor mapping, firing timing & adaptation—plus a Focus-Mode-proof macOS Pomodoro.**
->
-> *把“练枪/手眼协调”拆解成 10 个认知神经科学微实验：视觉捕获、手眼映射、预瞄预测、动作执行、击发时机与误差适应训练台。*
+Ten browser experiments separate the steps between seeing a target and clicking it. Start with visual search. Compare timing and accuracy across rounds while keeping the device, viewing distance and settings stable.
 
-Most aim trainers just throw targets on screen and show an accuracy percentage. **Visuomotor Aim Labs** breaks human sensorimotor control down into **10 isolated, zero-dependency browser experiments**, paired with a macOS Pomodoro timer that cuts through Focus/Do-Not-Disturb mode using modal alerts and system speech (`say`).
+![Visual search trial with distractors and a single green target](docs/preview.webp)
 
----
+## Start a trial
 
-### 🧪 The 10 Training Labs
+Download the repository and open `index.html` in a desktop browser. Choose a module, then press **开始**. No account, build tools or camera are required.
 
-1. [`visual-acquisition-trainer/`](./visual-acquisition-trainer) — Saccade & visual target acquisition speed
-2. [`attention-target-selection-trainer/`](./attention-target-selection-trainer) — Distractor filtering & selective attention
-3. [`visuomotor-mapping-trainer/`](./visuomotor-mapping-trainer) — Cursor-to-target sensorimotor gain mapping
-4. [`movement-execution-trainer/`](./movement-execution-trainer) — Ballistic flick & trajectory smoothness
-5. [`tactical-preaim-trainer/`](./tactical-preaim-trainer) — Crosshair placement & corner pre-aim discipline
-6. [`firing-timing-trainer/`](./firing-timing-trainer) — Micro-window click timing & reaction precision
-7. [`prediction-model-trainer/`](./prediction-model-trainer) — Moving-target velocity & trajectory extrapolation
-8. [`feedback-correction-trainer/`](./feedback-correction-trainer) — Post-flick micro-correction loop
-9. [`equipment-body-constraints-lab/`](./equipment-body-constraints-lab) — Ergonomic / sensitivity & physical constraint testing
-10. [`learning-adaptation-lab/`](./learning-adaptation-lab) — Visuomotor perturbation & adaptation curve lab
+先从「视觉搜索」开始，在黄色方框中找到绿色目标。下一轮只改变一个设置，对照反应时间和准确率。结果适合个人练习，不用于临床评估。
 
----
+## Modules
 
-### 🚀 Quick Start
+| Lab | Source and protocol |
+| --- | --- |
+| 01 · 视觉搜索 | [Visual acquisition](visual-acquisition-trainer/) |
+| 02 · 选择性注意 | [Target selection](attention-target-selection-trainer/) |
+| 03 · 手眼映射 | [Visuomotor mapping](visuomotor-mapping-trainer/) |
+| 04 · 动作执行 | [Movement execution](movement-execution-trainer/) |
+| 05 · 战术预瞄 | [Tactical pre-aim](tactical-preaim-trainer/) |
+| 06 · 击发时机 | [Firing timing](firing-timing-trainer/) |
+| 07 · 运动预测 | [Motion prediction](prediction-model-trainer/) |
+| 08 · 反馈修正 | [Feedback correction](feedback-correction-trainer/) |
+| 09 · 设备与姿势 | [Equipment and posture](equipment-body-constraints-lab/) |
+| 10 · 扰动与适应 | [Learning and adaptation](learning-adaptation-lab/) |
 
-Open any `*/index.html` directly in Chrome or Safari—zero build step, zero external dependencies.
+See the [experimental design](AIM_SCIENCE_PROGRAM.md) for the rationale and measurement limits. The macOS Pomodoro is an independent utility. To check the directory and JavaScript syntax locally, run `node --test tests/*.test.mjs` with Node.js 24.
